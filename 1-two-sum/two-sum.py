@@ -1,9 +1,17 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        seen={}
+        arr=[]
         for i in range(len(nums)):
-            complement=target-nums[i]
-            if complement in seen:
-                return [seen[complement],i]
-                break
-            seen[nums[i]]=i
+            arr.append((nums[i],i))
+        arr.sort()
+        l,r=0,len(nums)-1
+        while l<r:
+            s=arr[l][0]+arr[r][0]
+            if s==target:
+                return [arr[l][1],arr[r][1]]
+            elif s<target:
+                l+=1
+            else:
+                r-=1
+            
+            
